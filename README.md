@@ -1,16 +1,38 @@
-# React + Vite
+# Elizabeth Liu — Product & Design Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A collection of the products I’ve designed, the things I’ve built, and the experiments I’ve explored at Columbia University. I’m interested in building products people love and use every day.
 
-Currently, two official plugins are available:
+**[Explore my portfolio →](https://elizliu.github.io/myportfolio/)** · [LinkedIn](https://www.linkedin.com/in/elizabeth-liu-co29/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Selected projects
 
-## React Compiler
+| Project | What I worked on | Explore |
+| --- | --- | --- |
+| **LionDine** | User research and product design for Columbia Spectator’s dining app, including dish alerts, dish photos, and new ways to decide where to eat. | [Case study](https://elizliu.github.io/myportfolio/#liondine) |
+| **DandeLion** | An AI-powered macOS desktop task companion built with Electron, Dot, ChatGPT Work and Codex. | [Case study](https://elizliu.github.io/myportfolio/dandelion.html) · [Setup walkthrough](https://elizliu.github.io/myportfolio/dandelion/setup.html) · [Source code](https://github.com/elizliu/dandelion-ai-desktop-task-companion) |
+| **OpenAI Student Collective — Fall ’26 Wrapped** | An interactive recap of our first semester at Columbia: workshops, campus showcase, and community stats. | [Live slideshow](https://columbia-collective-fall-2026-wrapped.elizliu0.chatgpt.site/#cover) · [Source code](https://github.com/elizliu/columbia-openai-student-collective-wrapped) |
+| **Visual design** | A selection of graphic design, photography and video projects. | [Gallery](https://elizliu.github.io/myportfolio/#visual) |
+| **Ceramics** | Sculptures inspired by nature and human psychology. | [Gallery](https://elizliu.github.io/myportfolio/#ceramics) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## About the site
 
-## Expanding the ESLint configuration
+Built with HTML, CSS, JavaScript and Vite, deployed to GitHub Pages. The site includes responsive case-study layouts, custom animations, interactive product walkthroughs, and AI-assisted prototyping and development.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `index.html` — homepage, navigation and shared case studies
+- `public/dandelion.html` — standalone DandeLion case study
+- `public/dandelion/` — setup guide, onboarding video, interactive tour and animation assets
+- `public/liondine-tldr.html` — LionDine slideshow
+- `.github/workflows/deploy.yml` — GitHub Pages deployment
+
+## Run locally
+
+Requires Node.js 20.19+ on the Node 20 line (used in the deployment workflow), or Node.js 22.12 and later.
+
+```bash
+git clone https://github.com/elizliu/myportfolio.git
+cd myportfolio
+npm ci
+npm run dev
+```
+
+To build the site: `npm run build`. To preview the production build locally: `npm run preview`.
