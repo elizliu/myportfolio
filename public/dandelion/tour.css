@@ -607,3 +607,117 @@
 #dlLightboxContent .dl-enlarged-dashboard .dl-dash-list div{font-size:.9rem;padding:8px 0}
 #dlLightboxContent .dl-enlarged-dashboard .dl-dash-list small{font-size:.75rem}
 #dlLightboxContent .dl-enlarged-dashboard .dl-dash-head b{font-size:2rem}
+
+/* Unboxed, responsive product video; native controls and no autoplay. */
+#view-dandelion .dl-video{border-top:1px solid var(--dl-line);padding:clamp(42px,5vw,68px) 0;display:grid;gap:18px}
+#view-dandelion .dl-video-heading{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:clamp(16px,4vw,44px)}
+#view-dandelion .dl-video-heading>div{display:grid;gap:9px}
+#view-dandelion .dl-video-heading p{color:var(--dl-mid);max-width:31ch;margin:0}
+#view-dandelion .dl-video-player{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#c9dfe9;border:1px solid var(--dl-line);border-radius:13px;object-fit:contain;box-sizing:border-box}
+#view-dandelion .dl-video-caption{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap;color:#557488;font:.8rem/1.4 var(--body)}
+#view-dandelion .dl-video-caption a{color:var(--dl-ink);text-decoration:underline;text-underline-offset:4px}
+#view-dandelion .dl-video-player:focus-visible,#view-dandelion .dl-video-caption a:focus-visible{outline:2px solid #557488;outline-offset:4px}
+@media(max-width:700px){
+ #view-dandelion .dl-video-heading{grid-template-columns:1fr;gap:9px}
+ #view-dandelion .dl-video-heading p{max-width:none}
+ #view-dandelion .dl-video{gap:14px;padding:38px 0}
+ #view-dandelion .dl-video-player{border-radius:9px}
+}
+
+/* Current release data path: authorized sources → Dot ⇄ desktop companion. */
+#view-dandelion .dl-diagram{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto}
+@media(max-width:700px){
+ #view-dandelion .dl-diagram{grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto auto;gap:10px}
+ #view-dandelion .dl-sources{grid-column:1/-1;grid-row:1}
+ #view-dandelion .dl-diagram>.dl-diagram-arrow:nth-child(2){display:block;grid-column:1;grid-row:2;transform:rotate(90deg)}
+ #view-dandelion .dl-dot-pod{grid-column:1;grid-row:3}
+ #view-dandelion .dl-diagram>.dl-diagram-arrow:nth-child(4){grid-column:2;grid-row:3}
+ #view-dandelion .dl-dandy-pod{grid-column:3;grid-row:3}
+}
+
+/* Primary resources are obvious without competing with the walkthrough. */
+#view-dandelion .dl-written-link{display:inline-flex;align-items:center;gap:8px;justify-self:start;font:600 clamp(1rem,1.7vw,1.16rem)/1.4 var(--body);text-decoration:underline;text-underline-offset:5px;color:var(--dl-ink)}
+#view-dandelion .dl-video-caption{margin-top:-5px}
+#view-dandelion .dl-video-caption a,#view-dandelion .dl-end a[href*="github.com/elizliu"]{font-size:clamp(1rem,1.5vw,1.18rem);font-weight:600;line-height:1.4;text-decoration:underline;text-underline-offset:5px;color:var(--dl-ink)}
+#view-dandelion .dl-written-link:focus-visible{outline:2px solid #557488;outline-offset:4px}
+
+/* Consistent, legible blue pill actions. Keep white text in every link state. */
+#view-dandelion .dl-video-actions{display:flex;justify-content:flex-start;align-items:center;gap:12px;flex-wrap:wrap}
+#view-dandelion .dl-video-actions a,
+#view-dandelion .dl-end a.dl-source{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ width:max-content;max-width:100%;min-height:44px;box-sizing:border-box;
+ padding:12px 20px;background:#315773;color:#fff;
+ border:1px solid #315773;border-radius:999px;text-decoration:none;
+ font:600 clamp(.98rem,1.45vw,1.15rem)/1.35 var(--body);
+ transition:background-color .18s ease,border-color .18s ease;
+}
+#view-dandelion .dl-video-actions a:visited,
+#view-dandelion .dl-end a.dl-source:visited{color:#fff}
+#view-dandelion .dl-video-actions a:hover,#view-dandelion .dl-video-actions a:active,
+#view-dandelion .dl-end a.dl-source:hover,#view-dandelion .dl-end a.dl-source:active{
+ background:#24465c;border-color:#24465c;color:#fff;text-decoration:none
+}
+#view-dandelion .dl-video-actions a:focus-visible,
+#view-dandelion .dl-end a.dl-source:focus-visible{color:#fff;outline:3px solid #91b6c8;outline-offset:4px}
+#view-dandelion .dl-video-caption{margin-top:-2px}
+@media(max-width:600px){
+ #view-dandelion .dl-video-actions{align-items:stretch;gap:9px}
+ #view-dandelion .dl-video-actions a{width:100%;text-align:center;white-space:normal;padding:12px 14px}
+}
+
+/* Treat the product reveal and setup video as complete screen-sized chapters.
+   Reserve space for headings, captions, buttons and breathing room before
+   calculating a 16:9 media width from the available viewport height. */
+@media (min-width:701px) and (min-height:620px){
+ #view-dandelion .dl-reveal,
+ #view-dandelion .dl-video{
+   box-sizing:border-box;
+   min-height:100svh;
+   padding:clamp(24px,3.4svh,38px) 0;
+   display:grid;
+   grid-template-columns:minmax(0,1fr);
+   align-content:center;
+   justify-items:center;
+   row-gap:14px;
+   scroll-margin-top:0;
+ }
+ #view-dandelion .dl-reveal{
+   --dl-chapter-width:min(100%,1240px,calc((100svh - 200px) * 16 / 9));
+ }
+ #view-dandelion .dl-video{
+   --dl-chapter-width:min(100%,1240px,calc((100svh - 280px) * 16 / 9));
+ }
+ #view-dandelion .dl-reveal > *,
+ #view-dandelion .dl-video > *{
+   box-sizing:border-box;
+   width:var(--dl-chapter-width);
+   max-width:100%;
+   min-width:0;
+ }
+ #view-dandelion .dl-reveal .dl-reveal-head{margin:0;gap:6px}
+ #view-dandelion .dl-reveal .dl-fine{margin:0}
+ #view-dandelion .dl-desktop{
+   width:var(--dl-chapter-width);
+   height:auto;
+   aspect-ratio:16/9;
+ }
+ #view-dandelion .dl-video-heading{gap:clamp(16px,3vw,32px);align-items:end}
+ #view-dandelion .dl-video-heading > div{gap:6px}
+ #view-dandelion .dl-video-heading p{font-size:clamp(.95rem,1.35vw,1.1rem);line-height:1.4}
+ #view-dandelion .dl-video-player{width:var(--dl-chapter-width);height:auto;aspect-ratio:16/9}
+ #view-dandelion .dl-video-actions{gap:10px}
+ #view-dandelion .dl-video-actions a{padding:10px 18px;min-height:44px;font-size:clamp(.95rem,1.35vw,1.06rem)}
+ #view-dandelion .dl-video-caption{margin:0}
+}
+@media (min-width:701px) and (max-width:959px) and (min-height:620px){
+ #view-dandelion .dl-video{--dl-chapter-width:min(100%,calc((100svh - 315px) * 16 / 9))}
+ #view-dandelion .dl-video-heading{grid-template-columns:1fr;gap:7px}
+ #view-dandelion .dl-video-heading p{max-width:none}
+ #view-dandelion .dl-video-actions a{padding:9px 14px}
+}
+/* On a short desktop window, don't force an artificially tiny video or crop.
+   On phones and small windows, let both chapters scroll naturally. */
+@media (max-width:700px), (max-height:619px){
+ #view-dandelion .dl-reveal,#view-dandelion .dl-video{min-height:0}
+}
