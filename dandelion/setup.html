@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DandeLion — Setup walkthrough</title>
+<style>
+:root{--paper:#faf8f1;--ink:#25465c;--muted:#557488;--line:#b4ccd9;--blue:#e5f0f4;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main{width:min(880px,90%);margin:0 auto;padding:38px 0 70px}a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:600;overflow-wrap:anywhere}a:focus-visible{outline:2px solid #557488;outline-offset:4px}.back{font-size:.95rem}.hero{padding:44px 0 32px;display:grid;gap:13px;border-bottom:1px solid var(--line)}.hero img{width:104px;justify-self:start}.label{font:500 .78rem/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;margin:0;line-height:1.12}h1{font-size:clamp(2.3rem,6vw,4rem)}h2{font-size:clamp(1.5rem,3vw,2.3rem)}p,li{font-size:clamp(.98rem,1.6vw,1.13rem);line-height:1.6}p{margin:.6em 0}.hero p{max-width:64ch;margin:0;color:var(--muted)}.before{padding:28px 0;border-bottom:1px solid var(--line)}.before ul{padding-left:1.2rem;line-height:1.5;margin:.6rem 0}.before li::marker{color:#7197ab}.steps{padding:0;margin:0;list-style:none}.step{padding:38px 0;border-bottom:1px solid var(--line)}.step-heading{display:flex;gap:14px;align-items:center;margin:0 0 16px}.step-number{display:grid;place-items:center;flex:none;width:37px;height:37px;background:var(--blue);border:1px solid var(--line);border-radius:50%;font:600 .95rem ui-monospace,monospace}.step p{max-width:75ch}.step figure{margin:20px 0 0}.step figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#f9f6ec}.step figcaption{font:.8rem/1.4 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted);margin-top:8px}pre{background:#e6eef0;border:1px solid var(--line);border-radius:9px;color:#1d3e55;padding:14px 17px;font:500 clamp(.84rem,1.4vw,1rem)/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;margin:.8rem 0}code{user-select:text}.note{color:var(--muted);font-size:.94rem}.end{padding:32px 0;display:flex;flex-wrap:wrap;gap:14px 25px}.end a{font-size:1.05rem}
+@media(max-width:600px){main{padding-top:22px;width:90%}.hero{padding-top:30px}.step{padding:29px 0}.step-heading{gap:10px}.step-number{width:31px;height:31px}.step figure img{border-radius:7px}.hero img{width:80px}pre{padding:12px}}
+
+.action-sequence figcaption{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.action-sequence figcaption>span{flex:1 1 250px}
+.motion-toggle{flex:none;font:600 .82rem/1.4 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0 0 4px}
+.motion-toggle:focus-visible{outline:2px solid #557488;outline-offset:4px}
+.motion-toggle[hidden]{display:none}.full-animation{font-size:.82rem;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;flex:none;color:var(--ink)}
+
+/* Read the instructions and watch the corresponding action together. */
+@media(min-width:900px){
+ main{width:min(1320px,92%);padding-top:36px}
+ .hero,.before{max-width:880px}
+ .step{padding:42px 0}
+ .step-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.38fr);align-items:start;gap:clamp(26px,3.4vw,48px)}
+ .step-copy{min-width:0}
+ .step-copy>p:first-child{margin-top:0}
+ .step-grid .action-sequence{margin:0;min-width:0}
+ .step-copy pre{font-size:clamp(.82rem,1.15vw,.97rem);overflow-wrap:anywhere}
+}
+@media(max-width:899px){.step-grid{display:block}}
+
+/* Center the complete instruction group against its matching animation. */
+@media(min-width:900px){
+ .step-grid{align-items:center}
+ .step-copy .step-heading{align-items:flex-start;margin-bottom:14px}
+ .step-copy .step-heading .step-number{margin-top:2px}
+}
+</style>
+</head>
+<body><main>
+<a class="back" href="../dandelion.html">← Back to DandeLion</a>
+<header class="hero"><img src="lion.png" alt="Dande, the lion mascot"><span class="label">macOS source beta · v0.3.0</span><h1>Set up DandeLion.</h1><p>A written walkthrough from downloading the source to seeing your tasks on your desktop. Short clips show each action. You can pause them at any time.</p><a href="https://github.com/elizliu/dandelion-ai-desktop-task-companion/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">Open the GitHub release ↗</a></header>
+<section class="before"><h2>Before you start</h2><ul><li>Apple silicon Mac with macOS 13.5 or later.</li><li>Native <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node.js 24</a> with npm, and Apple's Command Line Tools.</li><li>Your own Dot with a compatible, authorized private task store (connected-Mac file bridge or trusted private HTTPS adapter). A dashboard link alone does not work.</li></ul><p>Read the project's <a href="https://github.com/elizliu/dandelion-ai-desktop-task-companion/blob/v0.3.0/CONNECT.md" target="_blank" rel="noopener noreferrer">connection guide</a> and review the source before running it. This is a source beta, not a notarized installer. Keep macOS protections enabled.</p></section>
+<ol class="steps">
+<li class="step" id="step-1"><div class="step-grid"><div class="step-copy"><div class="step-heading"><span class="step-number">1</span><h2>Download the source</h2></div><p>In the <a href="https://github.com/elizliu/dandelion-ai-desktop-task-companion/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">v0.3.0 release</a>, scroll to <strong>Assets</strong> and choose <strong>Source code (zip)</strong>, not the walkthrough MP4. Extract the ZIP in Downloads.</p></div><figure class="action-sequence"><img src="setup-frames/01.jpg" data-anim="setup-gifs/01.gif" data-poster="setup-frames/01.jpg" loading="lazy" width="1600" height="896" alt="GitHub v0.3.0 release showing Source code zip under Assets"><figcaption><span>Actual release recording. Choose Source code (zip), wait for the download, then find it in Downloads.</span><button class="motion-toggle" type="button" hidden>Play animation</button><a class="full-animation" href="setup-gifs/01.gif" target="_blank" rel="noopener" aria-label="Open full-size animation for step 1">Open full-size GIF ↗</a></figcaption></figure></div></li>
+<li class="step" id="step-2"><div class="step-grid"><div class="step-copy"><div class="step-heading"><span class="step-number">2</span><h2>Open the extracted folder in Terminal</h2></div><p>Press <strong>Command + Space</strong>, type <strong>Terminal</strong> and press Return. If you extracted the archive in Downloads, type or paste these two commands, pressing Return after each. If you extracted it elsewhere, use that folder instead.</p><pre><code>cd ~/Downloads
+cd dandelion-ai-desktop-task-companion-0.3.0</code></pre></div><figure class="action-sequence"><img src="setup-frames/02.jpg" data-anim="setup-gifs/02.gif" data-poster="setup-frames/02.jpg" loading="lazy" width="1600" height="622" alt="Terminal demo showing cd to Downloads and the extracted DandeLion folder"><figcaption><span>Recorded terminal demonstration. Enter the two folder commands, then press Return.</span><button class="motion-toggle" type="button" hidden>Play animation</button><a class="full-animation" href="setup-gifs/02.gif" target="_blank" rel="noopener" aria-label="Open full-size animation for step 2">Open full-size GIF ↗</a></figcaption></figure></div></li>
+<li class="step" id="step-3"><div class="step-grid"><div class="step-copy"><div class="step-heading"><span class="step-number">3</span><h2>Install, test and build</h2></div><p>Run each command separately and wait for it to finish. The first build downloads Electron. Continue only if the tests and build succeed.</p><pre><code>npm ci
+npm test
+npm run build
+npm run test:app</code></pre><p>Then open the built app:</p><pre><code>open build/release/DandeLion-darwin-arm64/DandeLion.app</code></pre><p class="note">The build verifies its local ad hoc signature. It has no Apple Developer ID signature or notarization. If macOS blocks launch, keep its protections enabled; do not bypass Gatekeeper.</p></div><figure class="action-sequence"><img src="setup-frames/03.jpg" data-anim="setup-gifs/03.gif" data-poster="setup-frames/03.jpg" loading="lazy" width="1600" height="644" alt="Recorded build demonstration showing 50 passing tests and the locally signed app"><figcaption><span>Recorded terminal demonstration. The successful unit test output is followed by the build and packaged-app test.</span><button class="motion-toggle" type="button" hidden>Play animation</button><a class="full-animation" href="setup-gifs/03.gif" target="_blank" rel="noopener" aria-label="Open full-size animation for step 3">Open full-size GIF ↗</a></figcaption></figure></div></li>
+<li class="step" id="step-4"><div class="step-grid"><div class="step-copy"><div class="step-heading"><span class="step-number">4</span><h2>Connect your Dot</h2></div><p>When DandeLion opens, choose <strong>Connect my Dot</strong>. Dot is the AI assistant in your own account; DandeLion does not have a built-in Dot sign-in.</p></div><figure class="action-sequence"><img src="setup-frames/04.jpg" data-anim="setup-gifs/04.gif" data-poster="setup-frames/04.jpg" loading="lazy" width="1600" height="1006" alt="Actual DandeLion welcome panel with Connect my Dot button and required pairing"><figcaption><span>Actual app recording. Connect my Dot opens the connection settings; select Local bridge.</span><button class="motion-toggle" type="button" hidden>Play animation</button><a class="full-animation" href="setup-gifs/04.gif" target="_blank" rel="noopener" aria-label="Open full-size animation for step 4">Open full-size GIF ↗</a></figcaption></figure></div></li>
+<li class="step" id="step-5"><div class="step-grid"><div class="step-copy"><div class="step-heading"><span class="step-number">5</span><h2>Copy the bridge prompt</h2></div><p>Choose <strong>Local bridge</strong>, then <strong>Copy bridge prompt</strong>. Open your own Dot chat, paste using <strong>Command + V</strong>, and send. Attach <code>CONNECT.md</code> from the extracted source folder if asked. Never paste credentials into chat. If Dot cannot access your Mac, see the private HTTPS adapter route in the connection guide.</p></div><figure class="action-sequence"><img src="setup-frames/05.jpg" data-anim="setup-gifs/05.gif" data-poster="setup-frames/05.jpg" loading="lazy" width="1600" height="867" alt="Actual Dot connection dialog showing the Local bridge and copied bridge prompt"><figcaption><span>Actual setup recording followed by an illustrated Dot chat. Copy the prompt in DandeLion, paste it into your own Dot, then send.</span><button class="motion-toggle" type="button" hidden>Play animation</button><a class="full-animation" href="setup-gifs/05.gif" target="_blank" rel="noopener" aria-label="Open full-size animation for step 5">Open full-size GIF ↗</a></figcaption></figure></div></li>
+<li class="step" id="step-6"><div class="step-grid"><div class="step-copy"><div class="step-heading"><span class="step-number">6</span><h2>Confirm your private task store</h2></div><p>Choose a private test store you control. Start with fictional records and approve access or file creation only after reviewing the request. Wait for Dot to report the <strong>store ID</strong>, <strong>record count</strong>, and <strong>update time</strong>.</p></div><figure class="action-sequence"><img src="setup-frames/06.jpg" data-anim="setup-gifs/06.gif" data-poster="setup-frames/06.jpg" loading="lazy" width="1600" height="992" alt="Illustrated example Dot conversation reporting fictional store ID, count and update time"><figcaption><span>Illustrated Dot conversation only. Review the request, approve only the needed private file access, and wait for your own store details.</span><button class="motion-toggle" type="button" hidden>Play animation</button><a class="full-animation" href="setup-gifs/06.gif" target="_blank" rel="noopener" aria-label="Open full-size animation for step 6">Open full-size GIF ↗</a></figcaption></figure></div></li>
+<li class="step" id="step-7"><div class="step-grid"><div class="step-copy"><div class="step-heading"><span class="step-number">7</span><h2>Test the connection</h2></div><p>Return to DandeLion and choose <strong>Test local files</strong>. Compare the store ID, record count, and time with Dot's report. Only when all match, choose <strong>Connect local bridge</strong>. If they don't match, stop and have Dot check the store. See <a href="https://github.com/elizliu/dandelion-ai-desktop-task-companion/blob/v0.3.0/CONNECT.md#first-connection-on-a-mac" target="_blank" rel="noopener noreferrer">setup troubleshooting</a> if the files are unavailable.</p></div><figure class="action-sequence"><img src="setup-frames/07.jpg" data-anim="setup-gifs/07.gif" data-poster="setup-frames/07.jpg" loading="lazy" width="1600" height="858" alt="Actual Dot connection test with fictional bridge verification details highlighted"><figcaption><span>Actual app recording with fictional bridge details. Test local files, compare all three values, then connect only if they match.</span><button class="motion-toggle" type="button" hidden>Play animation</button><a class="full-animation" href="setup-gifs/07.gif" target="_blank" rel="noopener" aria-label="Open full-size animation for step 7">Open full-size GIF ↗</a></figcaption></figure></div></li>
+<li class="step" id="step-8"><div class="step-grid"><div class="step-copy"><div class="step-heading"><span class="step-number">8</span><h2>View tasks and verify sync</h2></div><p>After the app confirms <strong>Local bridge connected</strong>, choose <strong>View tasks</strong>. Ask Dot to add a fictional task to your test store, then go to <strong>Settings → Dot settings → Sync now</strong> and check it appears. Verify writeback separately before relying on it for real commitments.</p><p class="note">A separate live Dot account has not been verified. The beta was tested against a synthetic bridge. DandeLion reads the private task store, not your emails or messages directly.</p></div><figure class="action-sequence"><img src="setup-frames/08.jpg" data-anim="setup-gifs/08.gif" data-poster="setup-frames/08.jpg" loading="lazy" width="1600" height="994" alt="Actual DandeLion desktop task list showing fictional tasks, deadlines, and opportunities"><figcaption><span>Actual app recording using fictional data. Choose View tasks to open the task list; follow the written sync verification above.</span><button class="motion-toggle" type="button" hidden>Play animation</button><a class="full-animation" href="setup-gifs/08.gif" target="_blank" rel="noopener" aria-label="Open full-size animation for step 8">Open full-size GIF ↗</a></figcaption></figure></div></li>
+</ol>
+<footer class="end"><a href="../dandelion.html">← Back to DandeLion</a><a href="https://github.com/elizliu/dandelion-ai-desktop-task-companion#try-it-on-your-mac" target="_blank" rel="noopener noreferrer">GitHub setup guide ↗</a></footer>
+</main>
+<script>
+(() => {
+  const media = matchMedia('(prefers-reduced-motion: reduce)');
+  const items = [...document.querySelectorAll('.action-sequence')].map((figure, idx) => {
+    const img = figure.querySelector('img'), button = figure.querySelector('button');
+    const item = {figure,img,button,visible:false,manual:null,playing:false};
+    const update = (play) => {
+      if (item.playing !== play) {
+        img.src = play ? img.dataset.anim : img.dataset.poster;
+        item.playing = play;
+      }
+      button.textContent = play ? 'Pause animation' : 'Play animation';
+      button.setAttribute('aria-label', button.textContent + ' for step ' + (idx+1));
+    };
+    item.update = update;
+    item.refresh = () => update(item.manual === true || (item.manual === null && item.visible && !media.matches));
+    button.hidden = false;
+    button.addEventListener('click', () => {item.manual = !item.playing; item.refresh();});
+    item.refresh();
+    return item;
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const item = items.find(x=>x.figure===entry.target);
+        item.visible=entry.isIntersecting;
+        if (!item.visible && item.manual===true) item.manual=null;
+        item.refresh();
+      });
+    }, {threshold:0.15});
+    items.forEach(item=>observer.observe(item.figure));
+  }
+  media.addEventListener('change', () => items.forEach(item=>{item.manual=null;item.refresh();}));
+})();
+</script></body></html>
